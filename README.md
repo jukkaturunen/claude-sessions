@@ -17,29 +17,29 @@ These commands extend Claude Code's built-in functionality with project-specific
 
 ```bash
 # Start a new session (with optional name)
-/project:session-start authentication-refactor
+/session-start authentication-refactor
 # Or without a name
-/project:session-start
+/session-start
 
 # Update progress during development (with optional notes)
-/project:session-update Implemented OAuth with Google
+/session-update Implemented OAuth with Google
 # Or without notes (auto-summarizes recent activity)
-/project:session-update
+/session-update
 
 # End session with comprehensive summary
-/project:session-end
+/session-end
 
 # View current session status
-/project:session-current
+/session-current
 
 # List all past sessions
-/project:session-list
+/session-list
 ```
 
 ## 📁 File Structure
 
 ```
-commands/                       # Custom command directory
+.claude/commands/              # Custom command directory
 ├── session-start.md           # Command for starting a new session
 ├── session-update.md          # Command for updating current session
 ├── session-end.md             # Command for ending and summarizing
@@ -74,16 +74,15 @@ sessions/                      # Session storage directory
 
 ## 📝 How It Works
 
-This system provides custom slash commands inspired by [Claude Code's custom slash commands](https://docs.anthropic.com/en/docs/claude-code/slash-commands#custom-slash-commands) feature. While Claude Code typically looks for commands in `.claude/commands/`, this repository provides a standalone implementation with commands in the `commands/` directory.
+This system uses [Claude Code's custom slash commands](https://docs.anthropic.com/en/docs/claude-code/slash-commands#custom-slash-commands) feature. Commands are placed in `.claude/commands/` at the project root and are invoked with a `/` prefix followed by the command name.
 
-- **Prefix**: All commands use the `/project:` prefix (for project-specific commands)
+- **Commands**: Placed in `.claude/commands/` and invoked as `/session-start`, `/session-end`, etc.
 - **Arguments**: Commands support arguments using the `$ARGUMENTS` placeholder
 - **Execution**: Claude reads the command file and executes the instructions within
-- **Note**: These commands are designed to work with Claude but can be adapted for other AI coding assistants
 
 ## 📋 Command Reference
 
-### `/project:session-start [name]`
+### `/session-start [name]`
 Starts a new development session with an optional descriptive name.
 
 **Parameters:**
@@ -98,13 +97,13 @@ Starts a new development session with an optional descriptive name.
 **Examples:**
 ```
 # With a descriptive name
-/project:session-start refactor-auth-system
+/session-start refactor-auth-system
 
 # Without a name (just timestamp)
-/project:session-start
+/session-start
 ```
 
-### `/project:session-update [notes]`
+### `/session-update [notes]`
 Adds timestamped updates to the current session.
 
 **Parameters:**
@@ -121,13 +120,13 @@ Adds timestamped updates to the current session.
 **Examples:**
 ```
 # With custom notes
-/project:session-update Fixed Next.js 15 params Promise issue
+/session-update Fixed Next.js 15 params Promise issue
 
 # Without notes (auto-summarizes)
-/project:session-update
+/session-update
 ```
 
-### `/project:session-end`
+### `/session-end`
 Ends the current session with a comprehensive summary.
 
 **What it does:**
@@ -142,7 +141,7 @@ Ends the current session with a comprehensive summary.
   - Tips for future developers
 - Clears `.current-session` file
 
-### `/project:session-current`
+### `/session-current`
 Shows the status of the current active session.
 
 **What it does:**
@@ -151,7 +150,7 @@ Shows the status of the current active session.
 - Lists current goals and tasks
 - Reminds of available commands
 
-### `/project:session-list`
+### `/session-list`
 Lists all session files with summaries.
 
 **What it does:**
@@ -160,7 +159,7 @@ Lists all session files with summaries.
 - Highlights currently active session
 - Shows brief overview of each session
 
-### `/project:session-help`
+### `/session-help`
 Displays help information about the session system.
 
 ## 🎯 Best Practices for Claude Code
@@ -177,15 +176,10 @@ Displays help information about the session system.
 
 ## 🔧 Customization
 
-### Adapting for Standard Claude Code Setup
-If you want to use these with Claude Code's standard directory structure:
-1. Copy the `commands` folder to `.claude/commands/` in your project
-2. Update paths in command files from `sessions/` to `.claude/sessions/`
-
 ### Creating Your Own Commands
-- Modify command files to change behavior
+- Modify command files in `.claude/commands/` to change behavior
 - Create additional session-related commands
-- Organize commands in subdirectories for namespacing (e.g., `/project:session:feature:start`)
+- Organize commands in subdirectories for namespacing (e.g., `/session:feature:start`)
 - Create personal versions in `~/.claude/commands/` with `/user:` prefix
 
 ## 📚 References
@@ -208,7 +202,7 @@ If you want to use these with Claude Code's standard directory structure:
 - Note any dependencies added or configuration changes
 
 ### Ending Sessions
-- Always end sessions with `/project:session-end`
+- Always end sessions with `/session-end`
 - Review the generated summary for completeness
 - Add any missing context before closing
 
@@ -221,32 +215,32 @@ If you want to use these with Claude Code's standard directory structure:
 
 ### 1. Feature Development
 ```
-/project:session-start user-authentication
+/session-start user-authentication
 # Implement auth logic
-/project:session-update Added middleware and login page
+/session-update Added middleware and login page
 # Fix issues
-/project:session-update Resolved Next.js 15 async cookie issue
-/project:session-end
+/session-update Resolved Next.js 15 async cookie issue
+/session-end
 ```
 
 ### 2. Bug Fixing
 ```
-/project:session-start fix-email-bounce-handling
+/session-start fix-email-bounce-handling
 # Investigate issue
-/project:session-update Found AWS SNS webhook misconfiguration
+/session-update Found AWS SNS webhook misconfiguration
 # Implement fix
-/project:session-update Updated webhook handler and added logging
-/project:session-end
+/session-update Updated webhook handler and added logging
+/session-end
 ```
 
 ### 3. Refactoring
 ```
-/project:session-start database-service-refactor
+/session-start database-service-refactor
 # Plan refactoring
-/project:session-update Created new DB service class architecture
+/session-update Created new DB service class architecture
 # Execute changes
-/project:session-update Migrated all queries to new service
-/project:session-end
+/session-update Migrated all queries to new service
+/session-end
 ```
 
 ## 🤖 Benefits for AI Agents
@@ -268,7 +262,7 @@ If you want to use these with Claude Code's standard directory structure:
 ## ⚙️ Configuration
 
 ### Customizing Commands
-Edit the command files in `commands/` to:
+Edit the command files in `.claude/commands/` to:
 - Change session file format
 - Add custom sections
 - Modify summary generation
@@ -282,7 +276,7 @@ Edit the command files in `commands/` to:
 ## 🚨 Troubleshooting
 
 **No active session found**
-- Start a new session with `/project:session-start`
+- Start a new session with `/session-start`
 - Check `sessions/.current-session` exists
 
 **Session updates not working**
